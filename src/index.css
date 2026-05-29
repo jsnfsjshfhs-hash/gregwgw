@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;600;900&display=swap');
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-tactical-green: #4b5320;
+  --color-tactical-green-light: #6a7c4a;
+  --color-tactical-black: #0d1117;
+  --color-tactical-gray: #1a202c;
+  --color-tactical-steel: #4a5568;
+}
+
+@layer base {
+  body {
+    @apply bg-tactical-black text-slate-100 font-sans antialiased selection:bg-tactical-green selection:text-white;
+  }
+}
+
+@layer components {
+  .tactical-card {
+    @apply bg-tactical-gray border border-tactical-steel/30 rounded-lg overflow-hidden shadow-xl transition-all duration-300;
+  }
+  
+  .tactical-button-primary {
+    @apply px-6 py-2 rounded-sm font-bold uppercase tracking-wider transition-all duration-200 active:scale-95 bg-tactical-green hover:bg-tactical-green-light text-white shadow-[0_0_15px_rgba(75,83,32,0.3)];
+  }
+
+  .tactical-button-outline {
+    @apply px-6 py-2 rounded-sm font-bold uppercase tracking-wider transition-all duration-200 active:scale-95 border-2 border-tactical-green text-tactical-green hover:bg-tactical-green hover:text-white;
+  }
+}
+
+/* Custom animated scanline effect */
+.scanline {
+  width: 100%;
+  height: 100px;
+  z-index: 99;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(75, 83, 32, 0.1) 50%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0.1;
+  position: fixed;
+  bottom: 100%;
+  pointer-events: none;
+  animation: scanline 10s linear infinite;
+}
+
+@keyframes scanline {
+  0% { bottom: 100%; }
+  100% { bottom: -100px; }
+}
